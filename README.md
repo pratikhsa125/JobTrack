@@ -7,10 +7,10 @@ Users can add, update, delete, search, filter, and monitor their job application
 ## Features
 
 - **Dashboard:** View total applications and application status statistics.
-- **Job Management:** Create, view, update, and delete applications.
+- **Job Management:** Create, view, update, and delete job applications.
 - **Search:** Search by company name, job title, or location.
-- **Filters:** Filter by application status, job type, and work mode.
-- **Sorting:** Organize applications by date.
+- **Filters:** Filter applications by application status, job type, and work mode.
+- **Sorting:** Sort applications by newest or oldest first, or by company name (A–Z). Sorting is performed on the frontend.
 - **Application Details:** Store salary, job link, application date, interview date, and notes.
 
 ## Technology Stack
@@ -26,6 +26,8 @@ Users can add, update, delete, search, filter, and monitor their job application
 
 ## Project Structure
 
+The project is organized into frontend and backend folders.
+
 ```text
 JobTrack/
 ├── client/
@@ -36,7 +38,6 @@ JobTrack/
 ├── server/
 │   ├── config/
 │   ├── controllers/
-│   ├── middleware/
 │   ├── models/
 │   ├── routes/
 │   └── server.js
@@ -46,23 +47,30 @@ JobTrack/
 
 ## Installation and Setup
 
-**Prerequisites:** Node.js, npm, MongoDB Atlas or local MongoDB, and Git.
+### Prerequisites
 
-**1. Clone the repository**
+- Node.js
+- npm
+- MongoDB Atlas or local MongoDB
+- Git
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/pratikhsa125/JobTrack.git
 cd JobTrack
 ```
 
-**2. Configure the backend**
+### 2. Configure the backend
+
+Open a terminal in the project folder and run:
 
 ```bash
 cd server
 npm install
 ```
 
-Create `server/.env`:
+Create a `.env` file inside the `server` folder:
 
 ```env
 PORT=5000
@@ -75,7 +83,13 @@ Start the backend:
 npm run dev
 ```
 
-**3. Configure the frontend**
+The backend runs on:
+
+```text
+http://localhost:5000
+```
+
+### 3. Configure the frontend
 
 Open a second terminal from the project root:
 
@@ -84,7 +98,7 @@ cd client
 npm install
 ```
 
-Create `client/.env`:
+Create a `.env` file inside the `client` folder:
 
 ```env
 VITE_API_URL=http://localhost:5000/api/jobs
@@ -96,29 +110,68 @@ Start the frontend:
 npm run dev
 ```
 
-Open **http://localhost:5173** in your browser.
+Open the application in your browser:
 
-## REST API Endpoints
+```text
+http://localhost:5173
+```
 
-Base URL: `http://localhost:5000/api/jobs`
+## REST API Documentation
+
+**Base URL:**
+
+```text
+http://localhost:5000/api/jobs
+```
+
+### Available Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/` | Get all applications |
-| GET | `/:id` | Get an application by ID |
-| POST | `/` | Create an application |
-| PUT | `/:id` | Update an application |
-| DELETE | `/:id` | Delete an application |
+| GET | `/` | Retrieve all job applications |
+| GET | `/:id` | Retrieve a job application by ID |
+| POST | `/` | Create a new job application |
+| PUT | `/:id` | Update an existing job application |
+| DELETE | `/:id` | Delete a job application |
+
+### Example Request Body
+
+The following is an example payload for creating a job application:
+
+```json
+{
+  "companyName": "Infosys",
+  "jobTitle": "Software Developer Intern",
+  "location": "Pune",
+  "jobType": "Internship",
+  "workMode": "Hybrid",
+  "status": "Applied",
+  "salary": "15000",
+  "jobLink": "https://example.com/job",
+  "notes": "Applied through the company careers portal",
+  "applicationDate": "2026-12-18",
+  "interviewDate": null
+}
+```
+
+The example fields correspond to the Job model. The application uses frontend validation and backend model validation to check job details.
+
+Detailed response formats, HTTP status codes, and validation error examples are not yet documented.
 
 ## Security and Testing
 
 - Environment variables are used for sensitive configuration.
 - `.env` files are excluded from Git.
-- CORS is restricted to the frontend origin.
+- CORS is currently restricted to `http://localhost:5173`.
 - Helmet provides HTTP security headers.
-- MongoDB connection is verified before server startup.
-- CRUD operations and API communication have been manually tested.
-- Server dependency audit reported zero vulnerabilities at the time of verification.
+- The MongoDB connection is established before the server starts listening.
+- Manual verification of the application includes checking frontend-backend API communication and CRUD functionality.
+
+**Current limitations:**
+
+- Automated tests have not yet been implemented.
+- User authentication and individual user data ownership have not yet been implemented.
+- CORS currently uses a local frontend origin and needs configuration for production deployment.
 
 ## Future Enhancements
 
@@ -133,7 +186,3 @@ Base URL: `http://localhost:5000/api/jobs`
 **Pratiksha Sawase**
 
 [GitHub Profile](https://github.com/pratikhsa125)
-
-## License
-
-Developed as a software development learning and assessment project.
